@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Mitu! 🎂🎉</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2b1055, #7597de);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        .box {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 580px;
+            width: 100%;
+        }
+        #timer {
+            font-size: 1.7rem;
+            font-weight: bold;
+            color: #ffe66d;
+            background: rgba(0, 0, 0, 0.35);
+            padding: 15px;
+            border-radius: 12px;
+            margin: 20px 0;
+            letter-spacing: 1px;
+        }
+        #unlocked-content {
+            display: none;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+        h1 { 
+            color: #ffe66d; 
+            font-size: 1.9rem;
+            margin-bottom: 20px;
+        }
+        .wish-text { 
+            font-size: 1.1rem; 
+            line-height: 1.7; 
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+        .divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.25);
+            margin: 18px auto;
+            width: 65%;
+        }
+        .treat-box {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 20px;
+            font-weight: bold;
+            color: #ffd166;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <!-- লক থাকা অবস্থায় যা দেখাবে -->
+        <div id="locked-screen">
+            <h2>🔒 মিতুর জন্য একটি সারপ্রাইজ লক করা আছে!</h2>
+            <p>সারপ্রাইজটি আনলক হতে আর মাত্র বাকি:</p>
+            <div id="timer">লোড হচ্ছে...</div>
+            <p style="font-size: 0.9rem; color: #eee;">৪ ডিসেম্বর রাত ঠিক ১২টা বাজলেই পেজটি অটোমেটিক খুলে যাবে! 🥳</p>
+        </div>
+
+        <!-- আনলক হওয়ার পর যা দেখাবে -->
+        <div id="unlocked-content">
+            <h1>🎉 শুভ জন্মদিন, বন্ধু মিতু! 🎂✨</h1>
+            
+            <p class="wish-text">
+                "শুভ জন্মদিন, বন্ধু! 🎂🎉 এই বিশেষ দিনে তোমার জন্য রইল অনেক অনেক শুভেচ্ছা ও ভালোবাসা। তোমার জীবন হোক সুখ, সাফল্য আর হাসিতে ভরা। সব স্বপ্ন পূরণ হোক, আর সামনের প্রতিটা দিন হোক আগের চেয়েও সুন্দর। আজকের দিনটা মন খুলে উপভোগ করো! 🥳"
+            </p>
+            
+            <div class="divider"></div>
+            
+            <p class="wish-text">
+                "আজকের দিনটা তোর, আকাশের সব তারা আজ তোর জন্য জ্বলছে। শুভ জন্মদিন! ✨ Happy Birthday বন্ধু! 🎉 অনেক অনেক ভালোবাসা ও শুভকামনা রইল। 🥳"
+            </p>
+
+            <p class="wish-text">
+                "প্রিয় বন্ধু, তোর মতো বন্ধু পাওয়া আমার সৌভাগ্য। জন্মদিনে দোয়া করি, আল্লাহ যেন তোকে সবসময় সুখে রাখেন। ❤️"
+            </p>
+
+            <div class="treat-box">
+                "শুভ জন্মদিন, দোস্ত! 🎂 বয়স বাড়ছে, কিন্তু তুই তো এখনও সেই আগের মতোই পাগল! আজ ট্রিট দিতে ভুলিস না। 😄"
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ৪ ডিসেম্বর ২০২৬, রাত ১২টা (অর্থাৎ ৩ ডিসেম্বর দিবাগত রাত ০০:০০:০০)
+        const unlockDate = new Date("December 4, 2026 00:00:00").getTime();
+
+        const countdown = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = unlockDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("timer").innerHTML = 
+                days + " দিন " + hours + " ঘণ্টা " + minutes + " মিনিট " + seconds + " সেকেন্ড";
+
+            if (distance < 0) {
+                clearInterval(countdown);
+                document.getElementById("locked-screen").style.display = "none";
+                document.getElementById("unlocked-content").style.display = "block";
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>
+  
